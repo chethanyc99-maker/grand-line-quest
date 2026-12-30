@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Grand Line Quest: Bounty &amp; Voyage</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Floating 3D-Projected Layers -->
+    <div id="flag-markers-layer" aria-hidden="true"></div>
+    <div id="target-reticle" class="hidden" aria-hidden="true">
+      <div class="reticle-ring"></div>
+      <div class="reticle-cross"></div>
+    </div>
+    <div id="comic-pop-layer" aria-hidden="true"></div>
+    <div id="perfect-dodge-flash" class="hidden" aria-hidden="true"></div>
+    <div id="speed-lines-overlay" class="hidden" aria-hidden="true"></div>
+
+    <!-- DEDICATED CLEAN LOGIN-FIRST SCREEN (SHOWN ALONE BEFORE START SCREEN) -->
+    <section id="login-screen" class="login-screen" aria-label="Sign in to Grand Line Quest">
+      <div class="login-card">
+        <span id="auth-mode-badge" class="auth-mode-badge hidden">Local Save Mode</span>
+        <h1 class="login-title">Grand Line Quest</h1>
+        <p class="login-subtitle">Sign in to save your progress and continue.</p>
+        <div id="auth-buttons-row" class="login-buttons">
+          <button id="btn-auth-google" class="btn-auth btn-google btn-login-block" type="button">Sign in with Google</button>
+          <button id="btn-auth-facebook" class="btn-auth btn-facebook btn-login-block" type="button">Sign in with Facebook</button>
+          <div class="login-divider"><span>or</span></div>
+          <button id="btn-auth-guest" class="btn-auth btn-guest btn-login-block" type="button">Play as Guest</button>
+        </div>
+        <p id="auth-error-msg" class="auth-error-msg hidden" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- MINI PROVIDER ACCOUNT PICKER (LOCAL ACCOUNT MODE FOR GOOGLE / FACEBOOK) -->
+    <section id="local-auth-picker" class="local-auth-picker hidden" aria-label="Choose or enter account">
+      <div id="local-picker-card" class="local-picker-card provider-google">
+        <div class="local-picker-head">
+          <span id="local-picker-brand" class="local-picker-brand">Google</span>
+          <h2 id="local-picker-title">Sign in with Google</h2>
+        </div>
+        <div id="local-saved-section" class="local-saved-section hidden">
+          <p class="local-saved-label">Choose a saved account</p>
+          <div id="local-saved-list" class="local-saved-list"></div>
+          <div class="local-picker-sep"><span>or use another account</span></div>
+        </div>
+        <form id="local-auth-form" class="local-auth-form">
+          <label class="local-field">
+            <span>Display Name</span>
+            <input id="local-auth-name" type="text" placeholder="Monkey D. Luffy" autocomplete="name" />
+          </label>
+          <label class="local-field">
+            <span>Email Address</span>
+            <input id="local-auth-email" type="email" placeholder="captain@grandline.com" autocomplete="email" required />
+          </label>
+          <p id="local-picker-error" class="local-picker-error hidden" role="alert"></p>
+          <div class="local-picker-actions">
+            <button id="local-auth-cancel" class="local-btn-cancel" type="button">Cancel</button>
+            <button id="local-auth-submit" class="local-btn-submit" type="submit">Continue</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- START SCREEN OVERLAY (SHOWN AFTER LOGIN) -->
+    <section id="title-overlay" class="overlay-screen hidden">
+      <div class="title-vignette"></div>
+      <div class="title-content">
+        <div class="log-pose-crest">
+          <svg class="log-pose-svg" viewBox="0 0 120 120" width="90" height="90">
+            <circle cx="60" cy="60" r="52" fill="rgba(18, 28, 48, 0.78)" stroke="#ffd166" stroke-width="4" />
+            <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255, 209, 102, 0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <g class="log-pose-needle">
+              <polygon points="60,18 67,60 60,54 53,60" fill="#ff2a3c" />
+              <polygon points="60,102 67,60 60,66 53,60" fill="#ffffff" />
+              <circle cx="60" cy="60" r="7" fill="#ffd166" stroke="#1b263b" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+        <p class="title-eyebrow">CEL-SHADED ANIME 3D ACTION &bull; 21-SEASON GRAND LINE</p>
+        <h1 class="title-main">
+          <span class="title-gold">GRAND LINE QUEST</span>
+          <span class="title-sub">BOUNTY &amp; VOYAGE</span>
+        </h1>
+        <p class="title-tagline">Unleash Gum-Gum Red Hawk, capture Treasure Flags A/B/C, and sail the Thousand Sunny across all 21 seasons!</p>
+
+        <!-- Signed-in Account Pill -->
+        <div id="auth-panel" class="auth-panel">
+          <div id="auth-user-pill" class="auth-user-pill hidden">
+            <img id="auth-user-avatar" class="auth-avatar hidden" alt="Player avatar" />
+            <div class="auth-user-meta">
+              <strong id="auth-user-name">Guest Pirate</strong>
+              <span id="auth-user-provider">guest</span>
+            </div>
+            <button id="btn-auth-link" class="btn-auth-link hidden" type="button">Link Account</button>
+            <button id="btn-auth-logout" class="btn-auth-mini" type="button">Log out</button>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-watch-trailer" class="btn-anime btn-crimson">
+            &#9654; WATCH TRAILER (WITH SOUND)
+          </button>
+          <button id="btn-play-now" class="btn-anime btn-gold">
+            PLAY NOW
+          </button>
+          <button id="btn-title-sfx" class="btn-anime btn-ghost">SFX: ON</button>
+          <button id="btn-title-settings" class="btn-anime btn-ghost">&#9881; SETTINGS</button>
+        </div>
+
+        <div class="title-controls-hint">
+          <span><strong>Combat:</strong> WASD Move &bull; J / Click Punch Combo &bull; K Red Hawk &bull; L Hawk Gatling &bull; Shift/Space Dodge &bull; E Interact</span>
+          <span><strong>Camera:</strong> Drag Sky or Q/C Orbit &bull; Front Cam Showcase</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 32-SECOND LIVE-3D ANIME TRAILER OVERLAY -->
+    <section id="trailer-overlay" class="hidden">
+      <div class="letterbox letterbox-top"></div>
+      <div class="letterbox letterbox-bottom"></div>
+      <button id="btn-skip-trailer" class="btn-skip">SKIP TRAILER &raquo;</button>
+      <button id="btn-trailer-sfx" class="btn-skip btn-skip-left">SFX: ON</button>
+      <div id="trailer-flash"></div>
+      <div id="trailer-slash-layer">
+        <div class="slash-streak slash-1"></div>
+        <div class="slash-streak slash-2"></div>
+        <div class="slash-streak slash-3"></div>
+      </div>
+      <div id="trailer-energy-frame" class="hidden">
+        <div class="energy-bar energy-left"></div>
+        <div class="energy-bar energy-right"></div>
+      </div>
+      <div id="trailer-logo-crest" class="hidden">
+        <div class="trailer-flare"></div>
+        <div class="trailer-title-banner">
+          <span>GRAND LINE QUEST:</span>
+          <strong>BOUNTY &amp; VOYAGE</strong>
+        </div>
+      </div>
+      <div id="trailer-silhouettes" class="hidden">
+        <div class="silhouette-card"><span>S01 EAST BLUE</span></div>
+        <div class="silhouette-card"><span>S17 DRESSROSA</span></div>
+        <div class="silhouette-card"><span>S20 WANO</span></div>
+        <div class="silhouette-card"><span>S21 EGGHEAD</span></div>
+      </div>
+      <div id="trailer-panels" class="hidden">
+        <div class="split-panel panel-blue"><span>EAST BLUE</span><strong>RED HAWK</strong></div>
+        <div class="split-panel panel-crimson"><span>DRESSROSA</span><strong>COLOSSEUM</strong></div>
+        <div class="split-panel panel-purple"><span>WANO</span><strong>PAGODA</strong></div>
+        <div class="split-panel panel-gold"><span>EGGHEAD</span><strong>CLOUD LAB</strong></div>
+      </div>
+      <div id="trailer-quote-wrap" class="hidden">
+        <blockquote id="trailer-quote"></blockquote>
+      </div>
+      <div id="trailer-end-cta" class="hidden">
+        <h2 class="cta-heading">CLAIM THE BOUNTY &amp; THE ONE PIECE</h2>
+        <div class="cta-buttons">
+          <button id="btn-trailer-play" class="btn-anime btn-gold">PLAY NOW</button>
+          <button id="btn-trailer-replay" class="btn-anime btn-crimson">REPLAY TRAILER</button>
+        </div>
+      </div>
+      <div class="trailer-progress-bar">
+        <div id="trailer-progress-fill"></div>
+        <span id="trailer-beat-label">00:00 / 00:32</span>
+      </div>
+    </section>
+
+    <!-- OPBR-STYLE MOBILE ACTION HUD -->
+    <section id="gameplay-hud" class="hidden">
+      <!-- Top-Left Cluster: Diamond Portrait + HP/Haki + Circular Minimap + Timer -->
+      <div class="opbr-top-left">
+        <div class="portrait-cluster">
+          <div class="diamond-portrait">
+            <svg viewBox="0 0 80 80" width="60" height="60">
+              <rect width="80" height="80" fill="#0d6efd" />
+              <!-- Straw Hat peeking behind left shoulder -->
+              <ellipse cx="60" cy="30" rx="18" ry="12" transform="rotate(-24 60 30)" fill="#ebbd44" stroke="#111" stroke-width="2" />
+              <path d="M48,22 Q60,20 71,32" stroke="#c91c22" stroke-width="4" fill="none" />
+              <!-- Wild flaming Gear 5 WHITE hair -->
+              <path d="M12,38 L10,16 L24,22 L28,6 L39,18 L52,4 L54,22 L68,14 L62,36 Z" fill="#f5f8ff" stroke="#111" stroke-width="2" stroke-linejoin="round" />
+              <!-- Face -->
+              <circle cx="40" cy="40" r="18" fill="#f2b88b" stroke="#111" stroke-width="2" />
+              <!-- White swirling eyebrows -->
+              <path d="M25,29 Q33,34 38,32" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M55,29 Q47,34 42,32" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" />
+              <!-- Pinkish-red glowing ringed eyes -->
+              <circle cx="32" cy="37" r="4.8" fill="#fff" stroke="#111" stroke-width="1.5" />
+              <circle cx="48" cy="37" r="4.8" fill="#fff" stroke="#111" stroke-width="1.5" />
+              <circle cx="32" cy="37" r="2.8" fill="#f43f5e" />
+              <circle cx="48" cy="37" r="2.8" fill="#f43f5e" />
+              <circle cx="31" cy="36" r="1" fill="#fff" />
+              <circle cx="47" cy="36" r="1" fill="#fff" />
+              <!-- Stitched eye scar -->
+              <path d="M44,43 Q49,45 54,42" stroke="#1e1010" stroke-width="2" fill="none" />
+              <!-- Huge ecstatic grin -->
+              <path d="M27,46 Q40,56 53,46 Q48,55 40,55 Q32,55 27,46 Z" fill="#fff" stroke="#111" stroke-width="2" />
+              <!-- Open White Shirt & Purple Sash -->
+              <path d="M14,80 L24,56 L36,64 L40,78 L44,64 L56,56 L66,80 Z" fill="#f1f5f9" stroke="#111" stroke-width="2" />
+              <path d="M28,74 L52,74 L56,80 L24,80 Z" fill="#6d28d9" />
+            </svg>
+            <span class="lvl-tag">Lv.100</span>
+          </div>
+
+          <div class="stat-bars">
+            <div class="stat-header">
+              <strong id="hud-season-short">S01 East Blue</strong>
+              <span class="class-badge class-atk">ATK</span>
+              <span class="class-badge class-run">RUN</span>
+            </div>
+            <div class="hp-bar-track">
+              <div id="hud-hp-fill"></div>
+            </div>
+            <div class="haki-bar-row">
+              <div class="haki-bar-track">
+                <div id="hud-haki-fill"></div>
+              </div>
+              <span id="hud-haki-pct">95%</span>
+            </div>
+            <div class="flag-summary-row">
+              <span id="hud-flags-count">FLAGS: 0/3</span>
+              <span id="hud-poneglyph-count">RP: 0/4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circular 2D Tactical Minimap + Match Timer + Tag-Switch Mini Portraits -->
+        <div class="minimap-and-party">
+          <div class="minimap-wrap">
+            <div class="minimap-circle">
+              <canvas id="minimap-canvas" width="110" height="110"></canvas>
+            </div>
+            <div id="match-timer-pill">03:00</div>
+          </div>
+          <div id="party-tag-strip" class="party-tag-strip" aria-label="Tag-Switch Party Members"></div>
+        </div>
+      </div>
+
+      <!-- Top-Right Compact Controls (Java OOP, Model Status & Upload live in background / Settings) -->
+      <div class="hud-top-right">
+        <div class="hud-pill-row">
+          <button id="btn-war-models" class="hud-pill hidden" title="Swap Marineford Character .glb Models">War Models (.glb)</button>
+          <button id="btn-open-crew" class="hud-pill" title="Straw Hat Crew Roster">Crew</button>
+          <button id="btn-front-cam" class="hud-pill">Front Cam</button>
+          <button id="btn-open-map" class="hud-pill pill-gold">Sea Map</button>
+          <button id="btn-hud-settings" class="hud-pill" title="Game Settings">&#9881;</button>
+        </div>
+        <div id="war-models-drawer" class="war-models-drawer hidden" aria-label="Models Swapper">
+          <div class="wm-header">
+            <strong>3D MODELS (.glb)</strong>
+            <span>Live swap &amp; 90&deg; align</span>
+          </div>
+          <div class="wm-tabs">
+            <button id="wm-tab-war" type="button" class="wm-tab active">War Models</button>
+            <button id="wm-tab-crew" type="button" class="wm-tab">Crew Models (.glb)</button>
+          </div>
+          <div id="war-models-list" class="wm-list"></div>
+          <div id="crew-models-list" class="wm-list hidden"></div>
+        </div>
+      </div>
+
+      <div id="hud-toast" class="hidden"></div>
+
+      <!-- Marineford Phase 3 Top-Center Boss Health Bar -->
+      <div id="mf-boss-bar" class="mf-boss-bar hidden" aria-live="polite">
+        <div class="mf-boss-header">
+          <span class="mf-boss-title">FLEET THREAT &mdash; MAGMA ADMIRAL</span>
+          <span id="mf-boss-hp-text" class="mf-boss-hp-text">1100 / 1100</span>
+        </div>
+        <div class="mf-boss-track">
+          <div id="mf-boss-fill" class="mf-boss-fill"></div>
+          <div class="mf-boss-segments"></div>
+        </div>
+      </div>
+
+      <!-- Marineford 4-Stage Top-Center War Progress Tracker -->
+      <div id="mf-war-tracker" class="mf-war-tracker hidden" aria-live="polite">
+        <div class="mf-war-nodes">
+          <span id="war-node-1" class="war-node active">ICE BAY</span>
+          <span class="war-arrow">&rarr;</span>
+          <span id="war-node-2" class="war-node">SIEGE WALL</span>
+          <span class="war-arrow">&rarr;</span>
+          <span id="war-node-3" class="war-node">ADMIRALS</span>
+          <span class="war-arrow">&rarr;</span>
+          <span id="war-node-4" class="war-node">SCAFFOLD</span>
+        </div>
+        <div id="mf-clash-count" class="mf-clash-count">ALLIES 55 vs MARINES 57</div>
+      </div>
+
+      <!-- Anime Slash-In Wave Banner -->
+      <div id="mf-wave-banner" class="mf-wave-banner" aria-live="polite">
+        <span id="mf-wave-banner-text">STAGE 1: BREAKTHROUGH ON THE ICE!</span>
+      </div>
+
+      <!-- Sailing Bars -->
+      <div id="voyage-bar" class="hidden">
+        <div class="voyage-info">
+          <span class="voyage-tag">AUTO-VOYAGE</span>
+          <strong id="voyage-dest-text">Sailing...</strong>
+        </div>
+        <button id="btn-skip-voyage" class="btn-anime btn-gold btn-sm">SKIP VOYAGE &raquo;</button>
+      </div>
+
+      <div id="manual-sail-bar" class="hidden">
+        <div class="voyage-info">
+          <span class="voyage-tag tag-cyan">MANUAL HELM</span>
+          <strong id="manual-dest-text">Follow Log Pose!</strong>
+          <span id="manual-dist-text" class="dist-badge">0m</span>
+        </div>
+        <button id="btn-manual-map" class="btn-anime btn-crimson btn-sm">SEA MAP</button>
+      </div>
+
+      <!-- Bottom-Left Virtual Joystick -->
+      <div id="joystick-zone" aria-label="Movement Joystick">
+        <div id="joystick-base">
+          <div id="joystick-knob"></div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right OPBR Action Arc -->
+      <div id="action-arc">
+        <div id="crew-assist-wrap" class="crew-assist-wrap hidden" aria-label="Crew Assist Skills">
+          <button id="btn-crew-assist-0" class="crew-assist-orb hidden" type="button" title="Crew Assist 1 (Key 1)">
+            <svg class="crew-cd-svg" viewBox="0 0 52 52" width="52" height="52">
+              <circle class="crew-cd-bg" cx="26" cy="26" r="22" />
+              <circle id="crew-assist-ring-0" class="crew-cd-ring" cx="26" cy="26" r="22" />
+            </svg>
+            <span id="crew-assist-init-0" class="crew-assist-init">Z</span>
+            <span id="crew-assist-cd-0" class="crew-assist-cd"></span>
+            <span id="crew-assist-name-0" class="crew-assist-label">Zoro [1]</span>
+          </button>
+          <button id="btn-crew-assist-1" class="crew-assist-orb hidden" type="button" title="Crew Assist 2 (Key 2)">
+            <svg class="crew-cd-svg" viewBox="0 0 52 52" width="52" height="52">
+              <circle class="crew-cd-bg" cx="26" cy="26" r="22" />
+              <circle id="crew-assist-ring-1" class="crew-cd-ring" cx="26" cy="26" r="22" />
+            </svg>
+            <span id="crew-assist-init-1" class="crew-assist-init">C</span>
+            <span id="crew-assist-cd-1" class="crew-assist-cd"></span>
+            <span id="crew-assist-name-1" class="crew-assist-label">Chopper [2]</span>
+          </button>
+        </div>
+        <button id="btn-interact" class="btn-context-interact hidden">
+          <span>E</span> <strong id="interact-label">BOARD SHIP</strong>
+        </button>
+
+        <div class="skill-arc-row">
+          <button id="btn-skill1" class="skill-orb skill-redhawk" title="Skill 1 (K)">
+            <span id="skill-icon-s1" class="skill-icon">&#128293;</span>
+            <span id="skill-tag-s1" class="skill-tag">RED HAWK</span>
+            <div id="cd-overlay-s1" class="cd-overlay hidden"><span id="cd-text-s1"></span></div>
+          </button>
+          <button id="btn-skill2" class="skill-orb skill-gatling" title="Skill 2 (L)">
+            <span id="skill-icon-s2" class="skill-icon">&#9889;</span>
+            <span id="skill-tag-s2" class="skill-tag">GATLING</span>
+            <div id="cd-overlay-s2" class="cd-overlay hidden"><span id="cd-text-s2"></span></div>
+          </button>
+        </div>
+
+        <div class="bottom-combat-row">
+          <button id="btn-run" class="side-orb" title="Hold to Sprint (R)">RUN</button>
+          <button id="btn-dodge" class="side-orb side-dodge" title="Dodge / Dash (Shift / Space)">DODGE</button>
+          <button id="btn-attack" class="fist-btn" title="Normal Attack Combo (J / Click)">
+            <span class="fist-icon">&#9994;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRAW HAT CREW ROSTER MODAL -->
+    <section id="crew-roster-modal" class="modal-backdrop hidden" aria-label="Straw Hat Crew Roster">
+      <div class="crew-modal-card">
+        <button id="btn-close-crew" class="modal-close" aria-label="Close Crew Roster">&times;</button>
+        <header class="crew-modal-head">
+          <div>
+            <h2>STRAW HAT CREW ROSTER</h2>
+            <p id="crew-active-slots">ACTIVE PARTY (2 MAX): None equipped</p>
+          </div>
+          <div class="crew-head-right">
+            <span id="crew-roster-count" class="crew-count-pill">0 / 9 RECRUITED</span>
+            <button id="btn-crew-models-open" class="btn-anime btn-ghost btn-sm" type="button">Crew Models (.glb)</button>
+          </div>
+        </header>
+        <div class="crew-playable-section">
+          <span>PLAYABLE FIGHTER (TAB TO SWAP):</span>
+          <div id="crew-playable-bar" class="crew-playable-bar"></div>
+        </div>
+        <div id="crew-roster-grid" class="crew-roster-grid"></div>
+      </div>
+    </section>
+
+    <!-- 21-SEASON PARCHMENT SEA MAP MODAL -->
+    <section id="sea-map-modal" class="modal-backdrop hidden">
+      <div class="parchment-modal">
+        <button id="btn-close-map" class="modal-close" aria-label="Close Sea Map">&times;</button>
+        <header class="map-header">
+          <div>
+            <h2>GRAND LINE 21-SEASON SEA CHART</h2>
+            <p>Capture all Treasure Flags to unlock each next season, or toggle Demo Unlock All!</p>
+          </div>
+          <div class="map-header-tools">
+            <button id="btn-map-crew" class="btn-demo-toggle" type="button">
+              CREW ROSTER
+            </button>
+            <button id="btn-demo-unlock" class="btn-demo-toggle" type="button">
+              DEMO: UNLOCK ALL SEASONS [OFF]
+            </button>
+            <button id="btn-reset-save" class="btn-reset-save" type="button">RESET SAVE</button>
+          </div>
+        </header>
+
+        <div class="map-canvas-wrap">
+          <svg id="nautical-map-svg" viewBox="0 0 800 440">
+            <defs>
+              <filter id="crimsonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <g stroke="rgba(96, 62, 32, 0.22)" stroke-width="1" stroke-dasharray="6 6">
+              <line x1="0" y1="110" x2="800" y2="110" />
+              <line x1="0" y1="220" x2="800" y2="220" />
+              <line x1="0" y1="330" x2="800" y2="330" />
+              <line x1="200" y1="0" x2="200" y2="440" />
+              <line x1="400" y1="0" x2="400" y2="440" />
+              <line x1="600" y1="0" x2="600" y2="440" />
+            </g>
+            <path id="map-route-path" fill="none" stroke="#7c5230" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.65" />
+            <g id="map-crimson-beams" class="hidden" filter="url(#crimsonGlow)" stroke="#d91e2a" stroke-width="3">
+              <line x1="525" y1="170" x2="400" y2="54" />
+              <line x1="465" y1="105" x2="400" y2="54" />
+              <line x1="388" y1="152" x2="400" y2="54" />
+              <line x1="318" y1="95" x2="400" y2="54" />
+            </g>
+            <g id="map-nodes-layer"></g>
+          </svg>
+        </div>
+
+        <footer class="map-footer">
+          <div class="map-selection-info">
+            <div class="map-sel-title-row">
+              <strong id="map-sel-name">Select a Season</strong>
+              <span id="map-sel-state" class="map-state-pill">ACTIVE</span>
+              <span id="map-sel-meta" class="map-meta-pill">coastal</span>
+            </div>
+            <p id="map-sel-desc">Click any island node on the chart to sail.</p>
+          </div>
+          <div class="map-sail-actions">
+            <button id="btn-auto-voyage" class="btn-anime btn-gold" disabled>SET SAIL (AUTO-VOYAGE)</button>
+            <button id="btn-manual-steer" class="btn-anime btn-crimson" disabled>STEER SHIP MYSELF</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- SETTINGS MODAL (INCLUDES CUSTOM .GLB UPLOAD & SFX) -->
+    <section id="settings-modal" class="modal-backdrop hidden">
+      <div class="settings-card">
+        <button id="btn-close-settings" class="modal-close settings-close" aria-label="Close Settings">&times;</button>
+        <header class="settings-header">
+          <p class="settings-eyebrow">GRAND LINE QUEST</p>
+          <h2>GAME SETTINGS &amp; 3D MODEL</h2>
+        </header>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <strong>Sound Effects (SFX)</strong>
+              <span>Punches, Red Hawk blast, slashes &amp; ocean ambiance</span>
+            </div>
+            <button id="setting-sfx-toggle" class="btn-anime btn-gold btn-sm">SFX: ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Hype Music Track</strong>
+              <span>Procedural rock drums &amp; bassline</span>
+            </div>
+            <button id="setting-music-toggle" class="btn-anime btn-gold btn-sm">MUSIC: ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Master Volume</strong>
+              <span>Adjust overall Web Audio volume</span>
+            </div>
+            <div class="setting-range-wrap">
+              <input id="setting-volume" type="range" min="0" max="100" value="78" />
+              <span id="setting-volume-val">78%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Camera Sensitivity</strong>
+              <span>Orbit drag &amp; Q/C speed</span>
+            </div>
+            <div class="setting-range-wrap">
+              <input id="setting-cam-sens" type="range" min="50" max="200" value="100" />
+              <span id="setting-cam-sens-val">1.0x</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Dynamic Shadows</strong>
+              <span>Turn OFF for maximum mobile FPS</span>
+            </div>
+            <button id="setting-shadows-toggle" class="btn-anime btn-gold btn-sm">SHADOWS: ON</button>
+          </div>
+
+          <!-- Player Account & Cloud Save -->
+          <div class="setting-row auth-setting-row">
+            <div>
+              <strong>Account &amp; Save Record</strong>
+              <span id="setting-auth-status">Not signed in</span>
+            </div>
+            <div class="setting-auth-actions">
+              <button id="setting-link-google" class="btn-anime btn-gold btn-sm hidden" type="button">Link Google</button>
+              <button id="setting-link-facebook" class="btn-anime btn-ghost btn-sm hidden" type="button">Link Facebook</button>
+              <button id="setting-logout-btn" class="btn-anime btn-crimson btn-sm hidden" type="button">Log out</button>
+            </div>
+          </div>
+
+          <!-- Replay Tutorial -->
+          <div class="setting-row">
+            <div>
+              <strong>Tutorial</strong>
+              <span>Walk through movement, combat, skills &amp; Sea Map again</span>
+            </div>
+            <button id="setting-replay-tutorial" class="btn-anime btn-gold btn-sm">REPLAY TUTORIAL</button>
+          </div>
+
+          <!-- Model Status / Upload Custom .glb -->
+          <div class="setting-row model-drop-row" id="glb-drop-zone">
+            <div>
+              <strong>3D Luffy Model (.glb)</strong>
+              <span id="model-status-text">Gear 5 Cel-Shaded Luffy (Matches Reference Art)</span>
+            </div>
+            <label class="btn-anime btn-crimson btn-sm upload-lbl">
+              UPLOAD .GLB
+              <input id="glb-file-input" type="file" accept=".glb,.gltf" hidden />
+            </label>
+          </div>
+        </div>
+
+        <footer class="settings-footer">
+          <button id="btn-return-title" class="btn-anime btn-ghost btn-sm hidden">RETURN TO TITLE</button>
+          <button id="btn-settings-done" class="btn-anime btn-gold btn-sm">DONE</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- FIRST-TIME WELCOME & INTERACTIVE TUTORIAL -->
+    <section id="tutorial-welcome" class="modal-backdrop hidden" aria-label="Welcome to Grand Line Quest">
+      <div class="tutorial-welcome-card">
+        <p class="tutorial-eyebrow">WELCOME ABOARD</p>
+        <h2>GRAND LINE QUEST</h2>
+        <p class="tutorial-welcome-text">
+          Grand Line Quest is a 3D action game. Explore islands, fight enemies and beat each season's boss. It also demonstrates Java OOP concepts.
+        </p>
+        <div class="tutorial-welcome-actions">
+          <button id="btn-tutorial-teach" class="btn-anime btn-gold">Teach me</button>
+          <button id="btn-tutorial-welcome-skip" class="btn-anime btn-ghost">Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="tutorial-step-card" class="tutorial-step-card hidden" aria-live="polite">
+      <div class="tutorial-step-head">
+        <span id="tutorial-step-badge" class="tutorial-step-badge">STEP 1 / 6</span>
+        <strong id="tutorial-step-title">Move Your Character</strong>
+      </div>
+      <p id="tutorial-step-body" class="tutorial-step-body">Use WASD or Arrow Keys to move around the island.</p>
+      <div class="tutorial-step-actions">
+        <button id="btn-tutorial-next" class="btn-anime btn-gold btn-sm">Next</button>
+        <button id="btn-tutorial-skip" class="btn-anime btn-ghost btn-sm">Skip</button>
+      </div>
+    </aside>
+
+    <!-- CUTSCENE VIDEO OVERLAY (MARINEFORD INTRO — MUST FINISH TO ENTER) -->
+    <section id="cutscene-overlay" class="cutscene-overlay hidden" aria-label="Marineford Intro Cutscene">
+      <video id="cutscene-video" class="cutscene-video hidden" playsinline></video>
+      <div id="cutscene-fallback" class="cutscene-fallback hidden">
+        <p class="cutscene-eyebrow">SEASON 14 &bull; GRAND LINE SUMMIT WAR</p>
+        <h2>MARINEFORD</h2>
+        <p class="cutscene-sub">FREE PORTGAS D. ACE &bull; CLAIM ROAD PONEGLYPH #1</p>
+      </div>
+      <button id="btn-play-cutscene" class="btn-anime btn-gold cutscene-play-btn hidden">&#9654; PLAY MARINEFORD INTRO</button>
+      <button id="btn-skip-cutscene" class="btn-skip hidden">SKIP INTRO &raquo;</button>
+    </section>
+
+    <!-- Subtle Bottom-Center Progress Saved Toast -->
+    <div id="progress-saved-toast" class="progress-saved-toast hidden" aria-live="polite">Progress Saved</div>
+
+    <!-- VICTORY MODAL -->
+    <section id="victory-modal" class="modal-backdrop hidden">
+      <div class="victory-card">
+        <div class="victory-crown">&#9813;</div>
+        <p class="victory-eyebrow">GRAND LINE CONQUERED</p>
+        <h2>YOU CLAIMED THE ONE PIECE!</h2>
+        <p class="victory-quote">"I am Monkey D. Luffy!! And I became King of the Pirates!!!"</p>
+        <div class="victory-stats">
+          <div><span>Poneglyphs</span><strong id="vic-poneglyphs">4 / 4</strong></div>
+          <div><span>KOs</span><strong id="vic-kos">0</strong></div>
+          <div><span>Cleared</span><strong id="vic-cleared">22 / 22</strong></div>
+        </div>
+        <div class="victory-actions">
+          <button id="btn-free-roam" class="btn-anime btn-gold">CONTINUE</button>
+          <button id="btn-play-again" class="btn-anime btn-crimson">NEW VOYAGE</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

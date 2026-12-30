@@ -1,0 +1,803 @@
+[
+  {
+    "id": "S01",
+    "index": 1,
+    "name": "S01 — East Blue",
+    "shortName": "East Blue",
+    "subtitle": "Foosha Village & Marine Outpost",
+    "biome": "coastal",
+    "landmark": "fooshaVillage",
+    "puzzleType": "switchCipher",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "East Blue Log Pose Beacon",
+    "mapPos": {
+      "x": 86,
+      "y": 365
+    },
+    "atmosphere": {
+      "skyTop": "#10498c",
+      "skyHorizon": "#bfefff",
+      "oceanColor": "#1690d8",
+      "fogColor": "#9bdaf5",
+      "fogDensity": 0.0014,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 3,
+      "decoys": 1,
+      "switchLabel": "Marine Cipher Switch"
+    },
+    "description": "Tutorial Coast: Activate 3 blue Marine Cipher Switches while avoiding the red decoy trap.",
+    "template": "windmillVillage"
+  },
+  {
+    "id": "S02",
+    "index": 2,
+    "name": "S02 — Entering the Grand Line",
+    "shortName": "Reverse Mtn",
+    "subtitle": "Reverse Mountain & Whisky Peak",
+    "biome": "coastal",
+    "landmark": "reverseMountain",
+    "puzzleType": "timedValve",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Twin Cape Log Pose",
+    "mapPos": {
+      "x": 140,
+      "y": 325
+    },
+    "atmosphere": {
+      "skyTop": "#16509a",
+      "skyHorizon": "#bce6ff",
+      "oceanColor": "#107dc4",
+      "fogColor": "#98d2f2",
+      "fogDensity": 0.0016,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 3,
+      "timeLimitSec": 55,
+      "guards": 0,
+      "valveLabel": "Current Beacon"
+    },
+    "description": "Light all 3 Reverse Mountain navigation beacons before the storm tide timer expires!",
+    "template": "hillsideHarbor"
+  },
+  {
+    "id": "S03",
+    "index": 3,
+    "name": "S03 — Drum Kingdom",
+    "shortName": "Drum Kingdom",
+    "subtitle": "Snowy Drum Rockies & Peak Castle",
+    "biome": "snowGothic",
+    "landmark": "drumCastle",
+    "puzzleType": "jumpPadAscent",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Sakura Snow Log Pose",
+    "mapPos": {
+      "x": 175,
+      "y": 270
+    },
+    "atmosphere": {
+      "skyTop": "#355c8a",
+      "skyHorizon": "#e2f1ff",
+      "oceanColor": "#1e6ba8",
+      "fogColor": "#d2e8fa",
+      "fogDensity": 0.0022,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "bellCount": 3,
+      "hasCursedBell": false,
+      "guards": 0,
+      "padLabel": "Alpine Snow Geyser",
+      "beaconLabel": "Sakura Peak Bell"
+    },
+    "description": "Ride the cyan geyser jump pad up to Drum Castle Peak and ring 3 Sakura Bells in Sky Beam order.",
+    "template": "snowPeakPort"
+  },
+  {
+    "id": "S04",
+    "index": 4,
+    "name": "S04 — Alabasta",
+    "shortName": "Alabasta",
+    "subtitle": "Sunlit Desert & Royal Tomb",
+    "biome": "desert",
+    "landmark": "arabastaPalace",
+    "puzzleType": "mirrorBeam",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Alabasta Sun Log Pose",
+    "mapPos": {
+      "x": 225,
+      "y": 335
+    },
+    "atmosphere": {
+      "skyTop": "#1d6fa5",
+      "skyHorizon": "#ffe8ba",
+      "oceanColor": "#1c8bc7",
+      "fogColor": "#f4dfb8",
+      "fogDensity": 0.0017,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 3,
+      "mirageTrap": true,
+      "shrineLabel": "Sandstone Dome"
+    },
+    "description": "Align 3 Brass Sun Mirrors toward the Royal Shrine Dome while avoiding the desert Mirage trap.",
+    "template": "pagodaGrove"
+  },
+  {
+    "id": "S05",
+    "index": 5,
+    "name": "S05 — Misty Atoll",
+    "shortName": "Misty Atoll",
+    "subtitle": "Rainbow Mist & Fog Lanterns",
+    "biome": "coastal",
+    "landmark": "mistyAtoll",
+    "puzzleType": "timedValve",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Rainbow Mist Compass",
+    "mapPos": {
+      "x": 268,
+      "y": 292
+    },
+    "atmosphere": {
+      "skyTop": "#2c4c6e",
+      "skyHorizon": "#c7dce8",
+      "oceanColor": "#17678f",
+      "fogColor": "#a8c7d9",
+      "fogDensity": 0.0032,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 3,
+      "timeLimitSec": 50,
+      "guards": 0,
+      "valveLabel": "Fog Lantern"
+    },
+    "description": "Ignite 3 Fog Lantern valves around the Misty Atoll before the Rainbow Mist closes in.",
+    "template": "hillsideHarbor"
+  },
+  {
+    "id": "S06",
+    "index": 6,
+    "name": "S06 — Skypiea",
+    "shortName": "Skypiea",
+    "subtitle": "Knock-Up Stream & Floating Cloud Deck",
+    "biome": "skyCloud",
+    "landmark": "skypieaAltar",
+    "puzzleType": "jumpPadAscent",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Golden Belfry Log Pose",
+    "mapPos": {
+      "x": 310,
+      "y": 215
+    },
+    "atmosphere": {
+      "skyTop": "#b45309",
+      "skyHorizon": "#fde68a",
+      "oceanColor": "#20a4e3",
+      "fogColor": "#d9f3ff",
+      "fogDensity": 0.0011,
+      "shallowColor": "#38bdf8",
+      "deepColor": "#1e3a8a",
+      "cloudColor": "#fffbeb"
+    },
+    "puzzleConfig": {
+      "bellCount": 3,
+      "hasCursedBell": true,
+      "guards": 0,
+      "padLabel": "Knock-Up Jump Pad",
+      "beaconLabel": "Golden Bell"
+    },
+    "description": "Launch up the cyan Knock-Up Jump Pad to the Cloud Deck and ring 3 Golden Bells (avoid the purple Cursed Bell!).",
+    "template": "floatingSkySanctuary"
+  },
+  {
+    "id": "S07",
+    "index": 7,
+    "name": "S07 — Naval Fortress & Foxy",
+    "shortName": "G-8 Naval",
+    "subtitle": "G-8 Marine Fortress & Patrol Cones",
+    "biome": "coastal",
+    "landmark": "navaroneFort",
+    "puzzleType": "stealthTotem",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Fortress Escape Log Pose",
+    "mapPos": {
+      "x": 355,
+      "y": 295
+    },
+    "atmosphere": {
+      "skyTop": "#184e82",
+      "skyHorizon": "#c2e4f5",
+      "oceanColor": "#147bb5",
+      "fogColor": "#9ed0eb",
+      "fogDensity": 0.0016,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "sequence": [
+        "SUN",
+        "WAVE",
+        "CROWN"
+      ],
+      "guardCount": 2,
+      "guardSpeed": 3.1
+    },
+    "description": "Slip past 2 patrolling G-8 Marine Guards and set the checkpoint totems: SUN -> WAVE -> CROWN.",
+    "template": "hillsideHarbor"
+  },
+  {
+    "id": "S08",
+    "index": 8,
+    "name": "S08 — Water Seven",
+    "shortName": "Water 7",
+    "subtitle": "Shipwright Canals & Aqua Laguna",
+    "biome": "coastal",
+    "landmark": "water7Canals",
+    "puzzleType": "timedValve",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Galley-La Log Pose",
+    "mapPos": {
+      "x": 398,
+      "y": 345
+    },
+    "atmosphere": {
+      "skyTop": "#1967b2",
+      "skyHorizon": "#b8eeff",
+      "oceanColor": "#1592d6",
+      "fogColor": "#9fdcf7",
+      "fogDensity": 0.0015,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 3,
+      "timeLimitSec": 45,
+      "guards": 0,
+      "valveLabel": "Dock Drainage Valve"
+    },
+    "description": "Turn all 3 Water Seven dock drainage valves before the Aqua Laguna tidal countdown hits zero!",
+    "template": "canalCitadel"
+  },
+  {
+    "id": "S09",
+    "index": 9,
+    "name": "S09 — Enies Lobby",
+    "shortName": "Enies Lobby",
+    "subtitle": "Judicial Cliffs & Gates of Justice",
+    "biome": "samuraiFortress",
+    "landmark": "eniesGate",
+    "puzzleType": "stealthTotem",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Judicial Gate Key",
+    "mapPos": {
+      "x": 442,
+      "y": 270
+    },
+    "atmosphere": {
+      "skyTop": "#24497a",
+      "skyHorizon": "#ffd5b8",
+      "oceanColor": "#146ca6",
+      "fogColor": "#c9c4d6",
+      "fogDensity": 0.0018,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "sequence": [
+        "SUN",
+        "WAVE",
+        "CROWN"
+      ],
+      "guardCount": 3,
+      "guardSpeed": 3.4
+    },
+    "description": "Cross the Judicial cliffside past 3 Marine patrols and trigger the 3 gate levers in SUN -> WAVE -> CROWN order.",
+    "template": "canalCitadel"
+  },
+  {
+    "id": "S10",
+    "index": 10,
+    "name": "S10 — Thriller Bark",
+    "shortName": "Thriller Bark",
+    "subtitle": "Haunted Fog & Shadow Mirrors",
+    "biome": "snowGothic",
+    "landmark": "thrillerMansion",
+    "puzzleType": "mirrorBeam",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Florian Triangle Beacon",
+    "mapPos": {
+      "x": 488,
+      "y": 335
+    },
+    "atmosphere": {
+      "skyTop": "#1b1433",
+      "skyHorizon": "#553b7a",
+      "oceanColor": "#172540",
+      "fogColor": "#362a52",
+      "fogDensity": 0.0034,
+      "stormLightning": true,
+      "shallowColor": "#283655",
+      "deepColor": "#0f172a",
+      "cloudColor": "#334155"
+    },
+    "puzzleConfig": {
+      "count": 3,
+      "mirageTrap": true,
+      "shrineLabel": "Shadow Dome"
+    },
+    "description": "Rotate 3 Shadow Lantern Mirrors toward Thriller Mansion's dome while avoiding the purple Mirage trap.",
+    "template": "gothicShipCastle"
+  },
+  {
+    "id": "S11",
+    "index": 11,
+    "name": "S11 — Sabaody Archipelago",
+    "shortName": "Sabaody",
+    "subtitle": "Mangrove Bubbles & Coating Grove",
+    "biome": "skyCloud",
+    "landmark": "sabaodyMangrove",
+    "puzzleType": "jumpPadAscent",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Resin Bubble Log Pose",
+    "mapPos": {
+      "x": 525,
+      "y": 250
+    },
+    "atmosphere": {
+      "skyTop": "#1d73b8",
+      "skyHorizon": "#c7ffe8",
+      "oceanColor": "#1896bd",
+      "fogColor": "#b8efe0",
+      "fogDensity": 0.0014,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "bellCount": 3,
+      "hasCursedBell": false,
+      "guards": 1,
+      "padLabel": "Yarukiman Bubble Pad",
+      "beaconLabel": "Coating Bubble Bell"
+    },
+    "description": "Dodge the grove patrol, ride the cyan Bubble Pad onto the mangrove canopy, and chime 3 Coating Bells.",
+    "template": "giantMangrove"
+  },
+  {
+    "id": "S12",
+    "index": 12,
+    "name": "S12 — Amazon Lily",
+    "shortName": "Amazon Lily",
+    "subtitle": "Kuja Jungle Cliffs & Serpent Shrine",
+    "biome": "desert",
+    "landmark": "amazonLily",
+    "puzzleType": "stealthTotem",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Kuja Empress Log Pose",
+    "mapPos": {
+      "x": 565,
+      "y": 330
+    },
+    "atmosphere": {
+      "skyTop": "#176e75",
+      "skyHorizon": "#d9f7b5",
+      "oceanColor": "#11878c",
+      "fogColor": "#bfe8b5",
+      "fogDensity": 0.0017,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "sequence": [
+        "SUN",
+        "WAVE",
+        "CROWN"
+      ],
+      "guardCount": 3,
+      "guardSpeed": 3.6
+    },
+    "description": "Evade 3 Kuja jungle sentries and unlock the serpent cliff totems in order: SUN -> WAVE -> CROWN.",
+    "template": "pagodaGrove"
+  },
+  {
+    "id": "S13",
+    "index": 13,
+    "name": "S13 — Impel Down",
+    "shortName": "Impel Down",
+    "subtitle": "Submarine Prison & Timed Breakout",
+    "biome": "snowGothic",
+    "landmark": "impelPrison",
+    "puzzleType": "timedValve",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Prison Breakout Key",
+    "mapPos": {
+      "x": 605,
+      "y": 245
+    },
+    "atmosphere": {
+      "skyTop": "#241b2e",
+      "skyHorizon": "#8c3d35",
+      "oceanColor": "#1d2a42",
+      "fogColor": "#452936",
+      "fogDensity": 0.0026,
+      "stormLightning": true,
+      "shallowColor": "#283655",
+      "deepColor": "#0f172a",
+      "cloudColor": "#334155"
+    },
+    "puzzleConfig": {
+      "count": 4,
+      "timeLimitSec": 48,
+      "guards": 2,
+      "valveLabel": "Cellblock Key Valve"
+    },
+    "description": "Race past 2 prison guards and unlock all 4 Cellblock Valves before the Impel Down lockdown timer hits zero!",
+    "template": "gothicShipCastle"
+  },
+  {
+    "id": "S14",
+    "index": 14,
+    "name": "S14 — Marineford",
+    "shortName": "Marineford",
+    "subtitle": "Crescent Ice Bay & Justice Plaza",
+    "biome": "snowGothic",
+    "landmark": "marinefordBay",
+    "puzzleType": "switchCipher",
+    "rewardType": "ROAD_PONEGLYPH",
+    "rewardName": "Road Poneglyph #1 (Marineford)",
+    "mapPos": {
+      "x": 648,
+      "y": 318
+    },
+    "atmosphere": {
+      "skyTop": "#1b365d",
+      "skyHorizon": "#f2cfbe",
+      "oceanColor": "#165c8c",
+      "fogColor": "#c7d4e6",
+      "fogDensity": 0.0019,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 4,
+      "decoys": 2,
+      "switchLabel": "Plaza Justice Switch"
+    },
+    "description": "Summit War Big Fight: Charge with Whitebeard & the Straw Hat Crew (Zoro, Sanji, Nami, Usopp, Chopper), defeat the Admirals, free Ace, and claim Road Poneglyph #1!",
+    "template": "icebergFortress"
+  },
+  {
+    "id": "S15",
+    "index": 15,
+    "name": "S15 — Fish-Man Island",
+    "shortName": "Fish-Man Isle",
+    "subtitle": "Coral Bubble Dome & Ryugu Plaza",
+    "biome": "skyCloud",
+    "landmark": "fishmanDome",
+    "puzzleType": "jumpPadAscent",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "New World Log Pose",
+    "mapPos": {
+      "x": 692,
+      "y": 235
+    },
+    "atmosphere": {
+      "skyTop": "#08486e",
+      "skyHorizon": "#63f0e4",
+      "oceanColor": "#0c709e",
+      "fogColor": "#4cc5cf",
+      "fogDensity": 0.0021,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0e7490"
+    },
+    "puzzleConfig": {
+      "bellCount": 3,
+      "hasCursedBell": true,
+      "guards": 0,
+      "padLabel": "Coral Bubble Geyser",
+      "beaconLabel": "Pearl Beacon"
+    },
+    "description": "Soar on the Coral Bubble Jump Pad to the Ryugu Canopy and chime 3 Pearl Beacons in Sky Beam order.",
+    "template": "abyssReef"
+  },
+  {
+    "id": "S16",
+    "index": 16,
+    "name": "S16 — Punk Hazard",
+    "shortName": "Punk Hazard",
+    "subtitle": "Fire & Ice Dual-Zone Research Island",
+    "biome": "desert",
+    "landmark": "punkHazardSplit",
+    "puzzleType": "timedValve",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "SAD Lab Log Pose",
+    "mapPos": {
+      "x": 655,
+      "y": 155
+    },
+    "atmosphere": {
+      "skyTop": "#4a274f",
+      "skyHorizon": "#f5c29b",
+      "oceanColor": "#1d6394",
+      "fogColor": "#b8a6bf",
+      "fogDensity": 0.002,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 4,
+      "timeLimitSec": 44,
+      "guards": 2,
+      "valveLabel": "Thermal Pressure Valve"
+    },
+    "description": "Cross the blazing fire & frozen ice halves before the timer runs out while dodging 2 patrol guards.",
+    "template": "icebergFortress"
+  },
+  {
+    "id": "S17",
+    "index": 17,
+    "name": "S17 — Dressrosa",
+    "shortName": "Dressrosa",
+    "subtitle": "Corrida Colosseum & Flower Fields",
+    "biome": "desert",
+    "landmark": "corridaColosseum",
+    "puzzleType": "mirrorBeam",
+    "rewardType": "LOG_POSE_BEACON",
+    "rewardName": "Colosseum Champion Crest",
+    "mapPos": {
+      "x": 590,
+      "y": 115
+    },
+    "atmosphere": {
+      "skyTop": "#1b64b5",
+      "skyHorizon": "#ffe3c2",
+      "oceanColor": "#1891d1",
+      "fogColor": "#d9e9fa",
+      "fogDensity": 0.0014,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "count": 3,
+      "mirageTrap": true,
+      "shrineLabel": "Colosseum Shrine Dome"
+    },
+    "description": "Rotate 3 Brass Sun Mirrors toward the Corrida Colosseum dome to shatter its barrier. Beware the Mirage trap!",
+    "template": "pagodaGrove"
+  },
+  {
+    "id": "S18",
+    "index": 18,
+    "name": "S18 — Zou",
+    "shortName": "Zou",
+    "subtitle": "Zunesha Sky Plateau & Whale Tree",
+    "biome": "skyCloud",
+    "landmark": "zouGiantElephant",
+    "puzzleType": "jumpPadAscent",
+    "rewardType": "ROAD_PONEGLYPH",
+    "poneglyphNumber": 1,
+    "rewardName": "Road Poneglyph #1",
+    "mapPos": {
+      "x": 525,
+      "y": 170
+    },
+    "atmosphere": {
+      "skyTop": "#1f7a8c",
+      "skyHorizon": "#e2f5d3",
+      "oceanColor": "#1584b3",
+      "fogColor": "#cde8d5",
+      "fogDensity": 0.0015,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "bellCount": 3,
+      "hasCursedBell": true,
+      "guards": 2,
+      "padLabel": "Mink Geyser Jump Pad",
+      "beaconLabel": "Whale Tree Bell"
+    },
+    "description": "Ascend Zunesha's plateau via the Jump Pad and chime 3 Whale Tree Bells to claim Road Poneglyph #1!",
+    "template": "skullJungle"
+  },
+  {
+    "id": "S19",
+    "index": 19,
+    "name": "S19 — Whole Cake Island",
+    "shortName": "Whole Cake",
+    "subtitle": "Candy Chateau & Treasure Vault",
+    "biome": "desert",
+    "landmark": "wholeCakeChateau",
+    "puzzleType": "stealthTotem",
+    "rewardType": "ROAD_PONEGLYPH",
+    "poneglyphNumber": 2,
+    "rewardName": "Road Poneglyph #2",
+    "mapPos": {
+      "x": 465,
+      "y": 105
+    },
+    "atmosphere": {
+      "skyTop": "#9d4edd",
+      "skyHorizon": "#ffd6ec",
+      "oceanColor": "#2787c7",
+      "fogColor": "#f7d4ea",
+      "fogDensity": 0.0016,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "sequence": [
+        "SUN",
+        "WAVE",
+        "CROWN"
+      ],
+      "guardCount": 4,
+      "guardSpeed": 4.2
+    },
+    "description": "Infiltrate Whole Cake Chateau past 4 guards and set the vault totems (SUN -> WAVE -> CROWN) for Road Poneglyph #2!",
+    "template": "pagodaGrove"
+  },
+  {
+    "id": "S20",
+    "index": 20,
+    "name": "S20 — Wano Country",
+    "shortName": "Wano Country",
+    "subtitle": "Samurai Pagoda Cliffs & Patrols",
+    "biome": "samuraiFortress",
+    "landmark": "wanoPagoda",
+    "puzzleType": "stealthTotem",
+    "rewardType": "ROAD_PONEGLYPH",
+    "poneglyphNumber": 3,
+    "rewardName": "Road Poneglyph #3",
+    "mapPos": {
+      "x": 388,
+      "y": 152
+    },
+    "atmosphere": {
+      "skyTop": "#4a1942",
+      "skyHorizon": "#ffb5a7",
+      "oceanColor": "#155e94",
+      "fogColor": "#d9b0ba",
+      "fogDensity": 0.0016,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "sequence": [
+        "SUN",
+        "WAVE",
+        "CROWN"
+      ],
+      "guardCount": 4,
+      "guardSpeed": 4.4
+    },
+    "description": "Outsmart 4 patrolling Wano guards on the pagoda cliffs and align SUN -> WAVE -> CROWN for Road Poneglyph #3!",
+    "template": "icebergFortress"
+  },
+  {
+    "id": "S21",
+    "index": 21,
+    "name": "S21 — Egghead",
+    "shortName": "Egghead",
+    "subtitle": "Future Labophase & Sky Dome",
+    "biome": "sciFiLab",
+    "landmark": "eggheadLab",
+    "puzzleType": "jumpPadAscent",
+    "rewardType": "ROAD_PONEGLYPH",
+    "poneglyphNumber": 4,
+    "rewardName": "Road Poneglyph #4",
+    "mapPos": {
+      "x": 318,
+      "y": 95
+    },
+    "atmosphere": {
+      "skyTop": "#0f3460",
+      "skyHorizon": "#9bf6ff",
+      "oceanColor": "#0c7fb8",
+      "fogColor": "#a8efff",
+      "fogDensity": 0.0013,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "bellCount": 3,
+      "hasCursedBell": true,
+      "guards": 2,
+      "padLabel": "Labophase Holo Jump Pad",
+      "beaconLabel": "Vegapunk Cipher Node"
+    },
+    "description": "Launch up the Egghead Holo Jump Pad onto the Cloud Lab and sync 3 Cipher Nodes for Road Poneglyph #4!",
+    "template": "eggheadFusion"
+  },
+  {
+    "id": "S22",
+    "index": 22,
+    "name": "Bonus S22 — Elbaph",
+    "shortName": "Elbaph",
+    "subtitle": "Land of Giants & Yggdrasil Ruins",
+    "biome": "coastal",
+    "landmark": "elbaphGiantTree",
+    "puzzleType": "jumpPadAscent",
+    "rewardType": "LOG_POSE_BEACON",
+    "isBonus": true,
+    "rewardName": "Giant Warrior Emblem",
+    "mapPos": {
+      "x": 225,
+      "y": 115
+    },
+    "atmosphere": {
+      "skyTop": "#1b5e4a",
+      "skyHorizon": "#f9e7b2",
+      "oceanColor": "#177d9e",
+      "fogColor": "#d6ebd2",
+      "fogDensity": 0.0015,
+      "shallowColor": "#22d3ee",
+      "deepColor": "#0c5aa6",
+      "stormLightning": false
+    },
+    "puzzleConfig": {
+      "bellCount": 3,
+      "hasCursedBell": false,
+      "guards": 2,
+      "padLabel": "Giant's Wind Geyser",
+      "beaconLabel": "Yggdrasil Crown Bell"
+    },
+    "description": "Bonus Stage: Explore colossal trees & megalith arches and leap up to the Yggdrasil Canopy Bells!",
+    "template": "hillsideHarbor"
+  },
+  {
+    "id": "LAUGH_TALE",
+    "index": 23,
+    "name": "Final Stage — Laugh Tale",
+    "shortName": "Laugh Tale",
+    "subtitle": "Convergence of the Four Road Poneglyphs",
+    "biome": "coastal",
+    "landmark": "laughTaleSanctuary",
+    "puzzleType": "finalBridge",
+    "rewardType": "ONE_PIECE",
+    "isFinal": true,
+    "rewardName": "The One Piece",
+    "mapPos": {
+      "x": 400,
+      "y": 54
+    },
+    "atmosphere": {
+      "skyTop": "#b45309",
+      "skyHorizon": "#fde68a",
+      "oceanColor": "#134770",
+      "fogColor": "#753844",
+      "fogDensity": 0.0014,
+      "shallowColor": "#38bdf8",
+      "deepColor": "#1e3a8a",
+      "cloudColor": "#fffbeb"
+    },
+    "puzzleConfig": {},
+    "description": "Unlocks once all 4 Road Poneglyphs (S18–S21) are collected. Cross the golden bridge to claim the One Piece!",
+    "template": "floatingSkySanctuary"
+  }
+]
